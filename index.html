@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ENYLXIA LIBRARY</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <section id="authScreen" class="auth-screen">
+    <div class="auth-card">
+      <div class="brand-mark">E</div>
+      <p class="eyebrow">WELCOME TO</p>
+      <h1>ENYLXIA LIBRARY</h1>
+      <p class="muted">A quiet place for curious minds.</p>
+
+      <div class="auth-tabs">
+        <button class="tab active" id="loginTab" onclick="showAuth('login')">Sign In</button>
+        <button class="tab" id="registerTab" onclick="showAuth('register')">Register</button>
+      </div>
+
+      <form id="loginForm">
+        <label>Email Address</label>
+        <input id="loginEmail" type="email" placeholder="Enter your email" required>
+        <label>Password</label>
+        <input id="loginPassword" type="password" placeholder="Enter your password" required>
+        <button class="primary-btn full" type="submit">Sign In</button>
+      </form>
+
+      <form id="registerForm" class="hidden">
+        <label>Full Name</label>
+        <input id="regName" placeholder="Enter your full name" required>
+        <label>Email Address</label>
+        <input id="regEmail" type="email" placeholder="Enter your email" required>
+        <label>Password</label>
+        <input id="regPassword" type="password" minlength="4" placeholder="Create a password" required>
+        <label>Account Type</label>
+        <select id="regRole">
+          <option value="Student">Student</option>
+          <option value="Teacher">Teacher</option>
+        </select>
+        <button class="primary-btn full" type="submit">Create Account</button>
+      </form>
+
+      <p class="demo-note">Demo admin: admin@enylxia.com / admin123</p>
+    </div>
+  </section>
+
+  <div id="app" class="app hidden">
+    <aside class="sidebar">
+      <div class="side-brand">
+        <div class="small-logo">E</div>
+        <div>
+          <h2>ENYLXIA</h2>
+          <span>LIBRARY</span>
+        </div>
+      </div>
+
+      <p class="nav-label">MAIN MENU</p>
+      <nav>
+        <button class="nav-link active" data-page="dashboard"><span>⌂</span> Dashboard</button>
+        <button class="nav-link" data-page="books"><span>▤</span> Books</button>
+        <button class="nav-link" data-page="borrow"><span>＋</span> Borrow Books</button>
+        <button class="nav-link" data-page="borrowed"><span>▣</span> Borrowed Books</button>
+        <button class="nav-link" data-page="returns"><span>↩</span> Returns</button>
+      </nav>
+
+      <p class="nav-label">MANAGEMENT</p>
+      <nav>
+        <button class="nav-link admin-only" data-page="students"><span>♙</span> Students</button>
+        <button class="nav-link admin-only" data-page="teachers"><span>♧</span> Teachers</button>
+        <button class="nav-link admin-only" data-page="settings"><span>⚙</span> Settings</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="profile-mini">
+          <div class="avatar" id="sideAvatar">E</div>
+          <div class="profile-info">
+            <strong id="sideName">User</strong>
+            <small id="sideRole">Student</small>
+          </div>
+        </div>
+        <button class="logout-btn" id="logoutBtn">↪ Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">ENYLXIA LIBRARY</p>
+          <h1 id="pageTitle">Dashboard</h1>
+        </div>
+        <div class="top-user">
+          <span id="welcomeName">Welcome!</span>
+          <div class="avatar" id="topAvatar">E</div>
+        </div>
+      </header>
+
+      <section id="dashboardPage" class="page">
+        <div class="welcome-panel">
+          <div>
+            <p class="eyebrow light">YOUR READING SPACE</p>
+            <h2>Welcome to your library.</h2>
+            <p>Discover stories, learn something new, and enjoy reading.</p>
+          </div>
+          <div class="welcome-symbol">✦</div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card"><span>Total Books</span><strong id="statBooks">0</strong><small>Books in collection</small></div>
+          <div class="stat-card"><span>Borrowed Books</span><strong id="statBorrowed">0</strong><small>Currently borrowed</small></div>
+          <div class="stat-card admin-only"><span>Registered Users</span><strong id="statUsers">0</strong><small>Students and teachers</small></div>
+          <div class="stat-card"><span>Available Books</span><strong id="statAvailable">0</strong><small>Ready to borrow</small></div>
+        </div>
+
+        <div class="section-heading">
+          <div><p class="eyebrow">COLLECTION</p><h2>Recently Added Books</h2></div>
+          <button class="text-btn" onclick="navigate('books')">View all →</button>
+        </div>
+        <div id="recentBooks" class="book-grid"></div>
+      </section>
+
+      <section id="booksPage" class="page hidden">
+        <div class="section-heading">
+          <div><p class="eyebrow">LIBRARY COLLECTION</p><h2>All Books</h2></div>
+          <button class="primary-btn admin-only" onclick="openBookModal()">＋ Add Book</button>
+        </div>
+        <input id="bookSearch" class="search-input" placeholder="Search by title, author, or category...">
+        <div id="booksList" class="book-grid"></div>
+      </section>
+
+      <section id="borrowPage" class="page hidden">
+        <div class="section-heading"><div><p class="eyebrow">BORROWING</p><h2>Borrow a Book</h2></div></div>
+        <div class="panel">
+          <p class="muted">Choose an available book to borrow.</p>
+          <div id="availableBooks" class="book-grid"></div>
+        </div>
+      </section>
+
+      <section id="borrowedPage" class="page hidden">
+        <div class="section-heading"><div><p class="eyebrow">ACTIVE RECORDS</p><h2>Borrowed Books</h2></div></div>
+        <div class="panel">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Book Title</th><th>Borrower</th><th>Account Type</th><th>Borrow Date</th><th>Actions</th></tr></thead>
+              <tbody id="borrowedTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="returnsPage" class="page hidden">
+        <div class="section-heading"><div><p class="eyebrow">BORROWING HISTORY</p><h2>Returned Books</h2></div></div>
+        <div class="panel">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Book Title</th><th>Borrower</th><th>Account Type</th><th>Return Date</th></tr></thead>
+              <tbody id="returnsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="studentsPage" class="page hidden">
+        <div class="section-heading">
+          <div><p class="eyebrow">USER MANAGEMENT</p><h2>Students</h2></div>
+          <button class="primary-btn admin-only" onclick="openUserModal('Student')">＋ Add Student</button>
+        </div>
+        <div class="panel"><div class="table-wrap">
+          <table><thead><tr><th>Name</th><th>Email</th><th>Actions</th></tr></thead><tbody id="studentsTable"></tbody></table>
+        </div></div>
+      </section>
+
+      <section id="teachersPage" class="page hidden">
+        <div class="section-heading">
+          <div><p class="eyebrow">USER MANAGEMENT</p><h2>Teachers</h2></div>
+          <button class="primary-btn admin-only" onclick="openUserModal('Teacher')">＋ Add Teacher</button>
+        </div>
+        <div class="panel"><div class="table-wrap">
+          <table><thead><tr><th>Name</th><th>Email</th><th>Actions</th></tr></thead><tbody id="teachersTable"></tbody></table>
+        </div></div>
+      </section>
+
+      <section id="settingsPage" class="page hidden">
+        <div class="section-heading"><div><p class="eyebrow">PREFERENCES</p><h2>Settings</h2></div></div>
+        <div class="panel settings-panel">
+          <h3>Library Information</h3>
+          <p class="muted">ENYLXIA LIBRARY — Demo Library Management System</p>
+          <hr>
+          <h3>Admin Account</h3>
+          <p>Email: admin@enylxia.com</p>
+          <p>Password: admin123</p>
+          <p class="muted">This is a demo system. Data is saved in this browser on this device.</p>
+          <button class="danger-btn" onclick="resetDemo()">Reset Demo Data</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="bookModal" class="modal hidden">
+    <div class="modal-card">
+      <button class="close-btn" onclick="closeModal('bookModal')">×</button>
+      <p class="eyebrow">LIBRARY COLLECTION</p>
+      <h2 id="bookModalTitle">Add New Book</h2>
+      <form id="bookForm">
+        <input type="hidden" id="bookId">
+        <label>Book Title</label><input id="bookTitle" required>
+        <label>Author</label><input id="bookAuthor" required>
+        <label>Category</label><input id="bookCategory" placeholder="e.g. Science, Fiction" required>
+        <label>Quantity</label><input id="bookQuantity" type="number" min="1" value="1" required>
+        <div class="modal-actions">
+          <button type="button" class="secondary-btn" onclick="closeModal('bookModal')">Cancel</button>
+          <button type="submit" class="primary-btn">Save Book</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="userModal" class="modal hidden">
+    <div class="modal-card">
+      <button class="close-btn" onclick="closeModal('userModal')">×</button>
+      <p class="eyebrow">USER MANAGEMENT</p>
+      <h2 id="userModalTitle">Add User</h2>
+      <form id="userForm">
+        <input type="hidden" id="userId">
+        <label>Full Name</label><input id="userName" required>
+        <label>Email</label><input id="userEmail" type="email" required>
+        <label>Password</label><input id="userPassword" type="text" required>
+        <label>Account Type</label>
+        <select id="userRole"><option>Student</option><option>Teacher</option></select>
+        <div class="modal-actions">
+          <button type="button" class="secondary-btn" onclick="closeModal('userModal')">Cancel</button>
+          <button type="submit" class="primary-btn">Save User</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="borrowerModal" class="modal hidden">
+    <div class="modal-card">
+      <button class="close-btn" onclick="closeModal('borrowerModal')">×</button>
+      <p class="eyebrow">BORROWING RECORD</p>
+      <h2>Edit Borrower</h2>
+      <form id="borrowerForm">
+        <input type="hidden" id="borrowRecordId">
+        <label>Choose Registered Borrower</label>
+        <select id="borrowerSelect" required></select>
+        <div class="modal-actions">
+          <button type="button" class="secondary-btn" onclick="closeModal('borrowerModal')">Cancel</button>
+          <button type="submit" class="primary-btn">Update Borrower</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
